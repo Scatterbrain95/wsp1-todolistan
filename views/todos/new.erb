@@ -1,0 +1,18 @@
+<h2>Ny Att Göra </h2>
+
+<form class = "new_todo" action="/todos" method="post">
+    <label>Titel: </label>
+    <input type="text" name="name" value=""><br>
+
+    <label>Beskrivining: </label>
+    <input type="text" name="description" value=""><br>
+
+    <label>Kategory: </label>
+    <select name="category_id">
+        <% @categories.each do |category| %>
+            <option value="<%= category['id'] %>"><%= category['name'] %></option>
+        <% end %>
+    </select><br>
+
+    <input type="submit" value="Spara">
+</form>

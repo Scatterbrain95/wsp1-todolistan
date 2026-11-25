@@ -1,9 +1,10 @@
-
-
+<h1>Att Göra</h1>
 <% @todos.each do |todo| %>
-    <h2> <%=todo["name"]%> </h2>
+    <a href= "/todos/<%= todo["id"] %>"><h2> <%=todo["name"]%> </h2></a>
     <p> <%=todo["description"]%> </p>
-    <a href= ""><%= todo["category_name"] %>
+    <p><%= todo["category_name"] %></p>
 
 <% end %>
+
+<%= erb :'todos/new', layout: false %>
 
