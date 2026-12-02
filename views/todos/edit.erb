@@ -1,0 +1,16 @@
+<h2>Uppdatera Todo</h2>
+<form class = "update" action="/todos/<%= @todo['id']%>/edit" method="post">
+    <label>Titel: </label>
+    <input type="text" name="name" value="<%= @todo['name']%>"><br>
+
+    <label>Beskrivining: </label>
+    <input type="text" name="description" value="<%= @todo['description']%>"><br>
+
+    <label>Kategory: </label>
+    <select name="category_id">
+        <% @categories.each do |category| %>
+            <option value="<%= category['id'] %>"><%= category['name'] %></option>
+        <% end %>
+    </select><br>
+    <input type="submit" value="Uppdatera">
+</form>

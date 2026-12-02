@@ -28,10 +28,33 @@ class App < Sinatra::Base
       redirect("/todos")
     end
 
+    post '/todos/:id/ready' do |id|
+      db.execute("UPDATE todos SET completed = 1 - completed WHERE id = ?", id)
+      redirect("/todos")
+    end 
+
+    post '/todos/:id/delete' do |id|
+      db.execute("DELETE FROM todos WHERE id=?", id)
+      redirect("/todos")
+    end 
+
     get '/todos/:id' do |id|
       @todo = db.execute('SELECT * FROM todos WHERE id=?',id).first
-      @category = db.execute('SELECT * FROM categories WHERE id=?', @todo['id']).first
+      @category = db.execute('SELECT * FROM categories WHERE id=?', @todo['category_id']).first
+      ap @todo
+      ap @category
       erb(:'todos/show')
+    end
+     get '/todos/:id/edit' do |id|
+      @todo = db.execute('SELECT * FROM todos WHERE id=?',id).first
+      @categories = db.execute('SELECT * FROM categories')
+      ap @todo
+      ap @categories
+      erb(:'todos/edit')
+    end
+    post '/todos/:id/edit' do |id|
+      db.execute("UPDATE todos SET name=?, description=?, category_id=? WHERE id=?",[params["name"],params["description"],params["category_id"],params["id"]])
+      redirect("/todos")
     end
 
 end

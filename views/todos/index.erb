@@ -3,7 +3,13 @@
     <a href= "/todos/<%= todo["id"] %>"><h2> <%=todo["name"]%> </h2></a>
     <p> <%=todo["description"]%> </p>
     <p><%= todo["category_name"] %></p>
-
+    <form class="delete" action ="/todos/<%= todo["id"] %>/delete" method = "post">
+        <input type = "submit" value = "Ta bort">
+    </form>
+    <form class="ready" action ="/todos/<%= todo["id"] %>/ready" method = "post">
+        <input type = "submit" value = <%= todo["completed"] == 1? 'Färdig' : 'Ofärdig'%>>
+    </form>
+    <a href= "/todos/<%= todo["id"] %>/edit">Ändra</a>
 <% end %>
 
 <%= erb :'todos/new', layout: false %>
