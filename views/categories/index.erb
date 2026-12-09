@@ -1,0 +1,9 @@
+<h1>Alla kategorier</h1>
+
+<% @categories.each do |category| %>
+<p><%= category["name"] %></p>
+<form class="delete" action ="/categories/<%= category["id"] %>/delete" method = "post">
+    <input type = "submit" value = "Ta bort">
+</form>
+<% end %>
+<%= erb :'categories/new', layout: false %>

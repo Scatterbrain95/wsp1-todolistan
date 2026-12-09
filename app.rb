@@ -57,4 +57,19 @@ class App < Sinatra::Base
       redirect("/todos")
     end
 
+    get '/categories' do
+      @categories = db.execute("SELECT * FROM categories")
+      erb(:'categories/index')
+    end
+
+    post '/categories/:id/delete' do |id|
+      db.execute("DELETE FROM categories WHERE id=?", id)
+      redirect("/categories")
+    end 
+
+    post '/categories' do
+      ap params
+      db.execute("INSERT INTO categories (name) VALUES (?)",[params["name"]])
+      redirect("/categories")
+    end
 end
